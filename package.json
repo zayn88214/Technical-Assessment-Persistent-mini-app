@@ -1,0 +1,22 @@
+{
+  "name": "smart-study-flashcards",
+  "version": "1.0.0",
+  "description": "A professional flashcard application with Node.js, Express, SQLite, and vanilla JS.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "study",
+    "flashcard",
+    "assessment"
+  ],
+  "author": "Antigravity Senior Full-Stack Engineer",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "sqlite3": "^5.1.7"
+  }
+}

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Study Flashcards - Elevate Your Learning</title>
+  <!-- Modern Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="logo-area">
+        <span class="logo-icon">✨</span>
+        <div>
+          <h1>Smart Study</h1>
+          <p class="subtitle">Flashcards Technical Assessment</p>
+        </div>
+      </div>
+      <div class="study-hard-wrapper">
+        <button id="studyHardBtn" class="btn btn-study-hard" aria-label="Toggle study hard cards mode">
+          <span class="fire-icon">🔥</span> Study Hard Cards
+        </button>
+      </div>
+    </header>
+
+    <main class="app-content">
+      <!-- Left Sidebar: Controls & Creation -->
+      <aside class="controls-sidebar">
+        <!-- Create Card Card -->
+        <section class="control-card">
+          <h2 id="formTitle">Create New Card</h2>
+          <form id="cardForm">
+            <input type="hidden" id="cardId" value="">
+            <div class="form-group">
+              <label for="questionInput">Question</label>
+              <textarea id="questionInput" placeholder="Enter study question..." required></textarea>
+            </div>
+            
+            <div class="form-group">
+              <label for="answerInput">Answer</label>
+              <textarea id="answerInput" placeholder="Enter answer or explanation..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Difficulty Level</label>
+              <div class="difficulty-radio-group">
+                <label class="diff-radio easy">
+                  <input type="radio" name="difficulty" value="Easy" checked>
+                  <span>Easy</span>
+                </label>
+                <label class="diff-radio medium">
+                  <input type="radio" name="difficulty" value="Medium">
+                  <span>Medium</span>
+                </label>
+                <label class="diff-radio hard">
+                  <input type="radio" name="difficulty" value="Hard">
+                  <span>Hard</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="submitBtn" class="btn btn-primary">Create Card</button>
+              <button type="button" id="cancelEditBtn" class="btn btn-secondary hidden">Cancel Edit</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Stats & Filter Card -->
+        <section class="control-card filter-section">
+          <h2>Filter by Difficulty</h2>
+          <div class="filter-buttons">
+            <button class="filter-btn active" data-difficulty="all">All</button>
+            <button class="filter-btn" data-difficulty="Easy">Easy</button>
+            <button class="filter-btn" data-difficulty="Medium">Medium</button>
+            <button class="filter-btn" data-difficulty="Hard">Hard</button>
+          </div>
+          <div class="stats-box">
+            <h3>Progress Statistics</h3>
+            <div class="stat-row">
+              <span>Total Cards</span>
+              <span id="totalCount" class="stat-val">0</span>
+            </div>
+            <div class="stat-row">
+              <span>Hard Cards</span>
+              <span id="hardCount" class="stat-val text-hard">0</span>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Right Panel: Cards Grid -->
+      <section class="cards-view">
+        <div class="section-header">
+          <h2 id="viewingTitle">All Flashcards</h2>
+          <span id="cardCounter" class="card-counter-badge">0 cards loaded</span>
+        </div>
+
+        <!-- Notification Bar (Toast) -->
+        <div id="toast" class="toast hidden"></div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">💡</div>
+          <h3>No flashcards found</h3>
+          <p>Create your first study card or change your filter selection to get started.</p>
+        </div>
+
+        <!-- Flashcard Grid -->
+        <div id="cardsGrid" class="cards-grid">
+          <!-- Dynamically populated via JS -->
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

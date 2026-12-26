@@ -1,429 +1,77 @@
-# 📚 Smart Study Flashcards
+# Smart Study Flashcards
 
-A modern, full-stack flashcards application built with **Node.js**, **Express.js**, **SQLite**, and **Vanilla JavaScript**.
-Designed for focused learning, smooth performance, and clean user experience — featuring animated 3D flashcards, persistent storage, and difficulty-based study sessions.
+![Node.js](https://img.shields.io/badge/Node.js-Express%204-339933?style=flat&logo=nodedotjs&logoColor=white)
+![SQLite](https://img.shields.io/badge/Database-SQLite3-003B57?style=flat&logo=sqlite&logoColor=white)
+![JavaScript](https://img.shields.io/badge/Frontend-Vanilla%20JS%20%2B%20CSS3-F7DF1E?style=flat&logo=javascript&logoColor=111827)
+![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B.svg?style=flat)
 
----
-
-## ✨ Overview
-
-Smart Study Flashcards helps users create, manage, and review flashcards efficiently through a minimal yet powerful interface.
-
-The application supports:
-
-* Persistent local storage using SQLite
-* Dynamic flashcard management
-* Difficulty-based filtering
-* Hard-mode study sessions
-* Responsive UI with smooth card animations
-* Full CRUD operations through a REST API
-
-This project was developed as a technical assessment to demonstrate:
-
-* Backend API development
-* Database integration
-* Frontend state management
-* Clean architecture
-* Input validation and error handling
-* Responsive UI/UX implementation
+A lightweight, full-stack flashcards application built with **Node.js**, **Express**, **SQLite3**, and **Vanilla JavaScript**. Supports animated 3D flip cards, difficulty filtering, focused **Study Hard** mode, full CRUD via a REST API, and persistent local SQLite storage.
 
 ---
 
-# 🚀 Features
+## Features
 
-## 📝 Flashcard Management
-
-* Create new flashcards instantly
-* Edit existing flashcards
-* Delete unwanted cards
-* Real-time UI updates
-
-## 🎯 Difficulty Levels
-
-Each card can be categorized as:
-
-* Easy
-* Medium
-* Hard
-
-Filter cards based on difficulty for targeted learning sessions.
+- **Flashcard CRUD** — Create, edit, and delete flashcards with instant UI updates.
+- **Difficulty Filtering & Hard Mode** — Tag cards as `Easy`, `Medium`, or `Hard` and jump straight into Hard-only review sessions.
+- **Persistent SQLite Storage** — Cards persist across page refreshes and server restarts in `database.sqlite`.
+- **3D Card UI & Validation** — Smooth CSS3 3D flip animations, responsive layout, trimmed required fields, difficulty enforcement, and duplicate question-answer prevention on both client and server.
 
 ---
 
-## 🔥 Study Hard Mode
-
-Quickly focus on challenging material by displaying only **Hard** difficulty cards.
-
----
-
-## 💾 Persistent Storage
-
-All data is stored locally in a SQLite database.
-
-Your flashcards remain saved even after:
-
-* Server restart
-* Browser refresh
-* Application closure
-
----
-
-## 🎨 Modern UI/UX
-
-* Smooth 3D flip animations
-* Responsive design for all screen sizes
-* Clean and intuitive interface
-* Lightweight and fast-loading
-
----
-
-## 🛡 Validation & Data Integrity
-
-Includes both frontend and backend validation:
-
-* Required question and answer fields
-* Whitespace trimming
-* Duplicate flashcard prevention
-* Difficulty validation enforcement
-
----
-
-# 🧱 Tech Stack
-
-| Layer     | Technology                      |
-| --------- | ------------------------------- |
-| Backend   | Node.js + Express.js            |
-| Database  | SQLite3                         |
-| Frontend  | HTML5, CSS3, Vanilla JavaScript |
-| Styling   | CSS3 Animations & 3D Transforms |
-| API Style | RESTful JSON API                |
-
----
-
-# 📂 Project Structure
-
-```bash
-smart-study-flashcards/
-│
-├── config/
-│   └── db.js
-│       # SQLite connection and database initialization
-│
-├── routes/
-│   └── cards.js
-│       # Flashcard CRUD API routes
-│
-├── public/
-│   ├── index.html
-│   │   # Main HTML structure
-│   │
-│   ├── style.css
-│   │   # Styling, responsiveness, animations
-│   │
-│   └── app.js
-│       # Frontend logic and API handling
-│
-├── database.sqlite
-│   # Auto-generated SQLite database
-│
-├── server.js
-│   # Express application entry point
-│
-├── package.json
-│   # Project dependencies and scripts
-│
-├── README.md
-│   # Project documentation
-│
-└── ANSWERS.md
-    # Technical assessment answers
-```
-
----
-
-# ⚙️ Installation
-
-## Prerequisites
-
-Make sure you have installed:
-
-* Node.js (v14 or higher)
-* npm
-
-Verify installation:
-
-```bash
-node -v
-npm -v
-```
-
----
-
-## Clone Repository
-
-```bash
-git clone <repository-url>
-cd smart-study-flashcards
-```
-
----
-
-## Install Dependencies
-
-```bash
-npm install
-```
-
----
-
-# ▶️ Running the Application
-
-## Development Mode
-
-Runs with auto-reload using nodemon.
-
-```bash
-npm run dev
-```
-
----
-
-## Production Mode
-
-```bash
-npm start
-```
-
----
-
-## Open in Browser
-
-Visit:
-
-```bash
-http://localhost:3000
-```
-
----
-
-# 📡 API Documentation
-
-Base Route:
-
-```http
-/api/cards
-```
-
----
-
-# 📥 Get All Flashcards
-
-```http
-GET /api/cards
-```
-
-## Optional Difficulty Filter
-
-```http
-GET /api/cards?difficulty=Easy
-GET /api/cards?difficulty=Medium
-GET /api/cards?difficulty=Hard
-```
-
----
-
-# 🔥 Study Hard Cards
-
-```http
-GET /api/cards/study-hard
-```
-
-Returns only flashcards marked as `Hard`.
-
----
-
-# ➕ Create Flashcard
-
-```http
-POST /api/cards
-Content-Type: application/json
-```
-
-## Request Body
-
-```json
-{
-  "question": "What is Node.js?",
-  "answer": "A JavaScript runtime environment",
-  "difficulty": "Medium"
-}
-```
-
-## Success Response
-
-```json
-{
-  "id": 1,
-  "question": "What is Node.js?",
-  "answer": "A JavaScript runtime environment",
-  "difficulty": "Medium",
-  "createdAt": "2026-05-27T10:30:00.000Z"
-}
-```
-
----
-
-# ✏️ Update Flashcard
-
-```http
-PUT /api/cards/:id
-```
-
-## Request Body
-
-```json
-{
-  "question": "Updated Question",
-  "answer": "Updated Answer",
-  "difficulty": "Hard"
-}
-```
-
-## Response
-
-```json
-{
-  "message": "Flashcard updated successfully.",
-  "id": 1
-}
-```
-
----
-
-# ❌ Delete Flashcard
-
-```http
-DELETE /api/cards/:id
-```
-
-## Response
-
-```json
-{
-  "message": "Flashcard deleted successfully.",
-  "id": 1
-}
-```
-
----
-
-# 🗄 Database Schema
-
-## Flashcards Table
-
-| Column     | Type                |
-| ---------- | ------------------- |
-| id         | INTEGER PRIMARY KEY |
-| question   | TEXT                |
-| answer     | TEXT                |
-| difficulty | TEXT                |
-| createdAt  | DATETIME            |
-
----
-
-# ✅ Validation Rules
-
-| Field           | Validation                              |
-| --------------- | --------------------------------------- |
-| Question        | Required, trimmed                       |
-| Answer          | Required, trimmed                       |
-| Difficulty      | Easy / Medium / Hard                    |
-| Duplicate Check | Prevent identical question-answer pairs |
-
----
-
-# 🔄 Application Workflow
+## Project Structure
 
 ```text
-User Action
-    ↓
-Frontend Validation
-    ↓
-API Request
-    ↓
-Backend Validation
-    ↓
-SQLite Database Operation
-    ↓
-JSON Response
-    ↓
-UI Update
+Technical-Assessment-Persistent-mini-app/
+├── config/db.js       # SQLite connection & table initialization
+├── routes/cards.js    # Flashcard CRUD REST API routes
+├── public/
+│   ├── index.html
+│   ├── style.css      # Responsive styling & 3D flip animations
+│   └── app.js         # Client state & API integration
+├── server.js          # Express entry point
+├── package.json
+└── ANSWERS.md         # Technical assessment write-up
 ```
 
 ---
 
-# 📱 Responsive Design
+## Getting Started
 
-The application is fully responsive and optimized for:
+```bash
+git clone https://github.com/zayn88214/Technical-Assessment-Persistent-mini-app.git
+cd Technical-Assessment-Persistent-mini-app
+npm install
+npm run dev   # Uses node --watch server.js (auto-restart)
+```
 
-* Desktop
-* Tablet
-* Mobile devices
-
----
-
-# 🌟 Key Highlights
-
-* Lightweight architecture
-* No frontend frameworks required
-* Clean REST API implementation
-* Persistent local database
-* Smooth user experience
-* Production-ready project structure
+For production start: `npm start`. Then open **http://localhost:3000**.
 
 ---
 
-# 🧪 Future Improvements
+## REST API Reference
 
-Potential enhancements:
+Base URL: `/api/cards`
 
-* User authentication
-* Categories/tags
-* Search functionality
-* Spaced repetition algorithm
-* Dark mode
-* Export/import flashcards
-* Cloud synchronization
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/api/cards` | List all flashcards (supports `?difficulty=Easy\|Medium\|Hard`) |
+| `GET` | `/api/cards/study-hard` | Return only `Hard` difficulty flashcards |
+| `POST` | `/api/cards` | Create a flashcard (`{ question, answer, difficulty }`) |
+| `PUT` | `/api/cards/:id` | Update an existing flashcard |
+| `DELETE` | `/api/cards/:id` | Delete a flashcard |
 
----
+### SQLite Schema (`flashcards`)
 
-# 📄 License
-
-This project is licensed under the MIT License.
-
----
-
-# 👨‍💻 Author
-
-Developed as part of a technical assessment project demonstrating:
-
-* Full-stack development
-* API design
-* Database management
-* Frontend interaction
-* Clean coding practices
-* Responsive UI implementation
+| Column | Type |
+| :--- | :--- |
+| `id` | `INTEGER PRIMARY KEY` |
+| `question` | `TEXT` |
+| `answer` | `TEXT` |
+| `difficulty` | `TEXT` (`Easy` / `Medium` / `Hard`) |
+| `createdAt` | `DATETIME` |
 
 ---
 
-# ⭐ Final Notes
+## License
 
-Smart Study Flashcards is intentionally built using **Vanilla JavaScript** and **SQLite** to showcase strong fundamentals without relying on heavy frameworks.
-
-The project emphasizes:
-
-* Simplicity
-* Maintainability
-* Performance
-* Clean architecture
-* Real-world CRUD functionality
+MIT
